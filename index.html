@@ -1097,7 +1097,7 @@ let caseStudyUnlocked = false;
 function show(v) {
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
   if (protectedCaseStudies[path] && !caseStudyUnlocked) {
-    content.innerHTML = '<h1></h1><p>This work is ongoing and under NDA, so I can&#39;t share the full story here. I&#39;m happy to walk you through the challenges, my approach, and what I&#39;ve shipped.</p>' +
+    content.innerHTML = '<h1></h1><p>This work is under NDA. Email me, and I&#39;ll be happy to walk you through my design solution.</p>' +
       '<p>Enter the password to view this case study.</p>' +
       '<div class="archive case-gate asking" data-k="4169624191">' +
       '<div class="arch-form"><input class="arch-in" type="password" placeholder="Password" aria-label="Case study password" autocomplete="off">' +
