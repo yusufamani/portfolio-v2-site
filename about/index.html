@@ -531,6 +531,7 @@ h2.hl { margin-top: 44px; }
   body.nav-open .navtoggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 }
 .archive { margin: 40px 0 0; }
+.case-gate .arch-in { min-width: 0; }
 .arch-btn { font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 13px 16px; border: 1px solid var(--rule); border-radius: 10px; background: #f6f7f8; color: var(--fg); cursor: pointer; transition: background .12s ease, border-color .12s ease; }
 .arch-btn:hover { background: #eef0f2; border-color: #d7d7d7; }
 .arch-form { display: none; gap: 8px; margin-top: 10px; }
@@ -1086,8 +1087,26 @@ const sources = {"v1": "# About\n\n<div class=\"about\">\n<span class=\"deco dec
 marked.setOptions({ gfm: true, breaks: false });
 const content = document.getElementById('content');
 const fallbackTitle = "index";
+const protectedCaseStudies = {
+  '/talent-development-evaluation/': 'Talent Development & Evaluation',
+  '/recruit-portal/': 'Recruit Portal',
+  '/recruit-portal-ai/': 'Recruit Portal AI'
+};
+let caseStudyUnlocked = false;
 
 function show(v) {
+  const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
+  if (protectedCaseStudies[path] && !caseStudyUnlocked) {
+    content.innerHTML = '<h1></h1><p>Enter the password to view this case study.</p>' +
+      '<div class="archive case-gate asking" data-k="4169624191">' +
+      '<button class="arch-btn" type="button" aria-expanded="false"><span class="arch-ic" aria-hidden="true">&#128274;</span>Case study</button>' +
+      '<div class="arch-form"><input class="arch-in" type="password" placeholder="Password" aria-label="Case study password" autocomplete="off">' +
+      '<button class="arch-go" type="button">Unlock</button></div>' +
+      '<p class="arch-err" role="alert">Not quite. Try again.</p></div>';
+    content.querySelector('h1').textContent = protectedCaseStudies[path];
+    initArchive(function () { caseStudyUnlocked = true; show(v); });
+    return;
+  }
   if (!sources[v]) v = 'v1';
   content.innerHTML = marked.parse(sources[v]);
   wrapSections();
@@ -1303,9 +1322,7 @@ function protoChrome(cardHtml) {
   '</div>';
 }
 
-// The archive gate is a tidiness feature, not security. Every case study's
-// markdown is already in the page source and each one is still reachable by its
-// own URL. This keeps the home page to three pieces without deleting the rest.
+// These gates are for casual access, not security: markdown and assets remain public.
 // Markdown is rendered client-side, so the browser's native jump to "#about"
 // fires before that element exists. Re-run it once the markup is in place.
 function scrollToHash() {
@@ -1316,7 +1333,7 @@ function scrollToHash() {
   if (t) t.scrollIntoView();
 }
 
-function initArchive() {
+function initArchive(onOpen) {
   content.querySelectorAll('.archive').forEach(function (a) {
     const btn = a.querySelector('.arch-btn');
     const input = a.querySelector('.arch-in');
@@ -1339,6 +1356,7 @@ function initArchive() {
       a.classList.remove('asking', 'bad');
       if (ic) ic.textContent = '\u{1F513}';
       btn.setAttribute('aria-expanded', 'true');
+      if (onOpen) onOpen();
     }
     function shut() {
       a.classList.remove('open', 'asking', 'bad');
