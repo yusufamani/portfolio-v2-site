@@ -1098,7 +1098,7 @@ let caseStudyUnlocked = false;
 function show(v) {
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
   if (protectedCaseStudies[path] && !caseStudyUnlocked) {
-    content.innerHTML = '<h1></h1><p>This work is ongoing and covered by an NDA. I&#39;d be happy to walk you through the problem space, my design decisions, and what I&#39;ve shipped.</p>' +
+    content.innerHTML = '<h1></h1><p>This work is ongoing and under NDA, so I can&#39;t share the full story here. I&#39;m happy to walk you through the challenges, my approach, and what I&#39;ve shipped.</p>' +
       '<p>Enter the password to view this case study.</p>' +
       '<div class="archive case-gate asking" data-k="4169624191">' +
       '<button class="arch-btn" type="button" aria-expanded="false"><span class="arch-ic" aria-hidden="true">&#128274;</span>Case study</button>' +
@@ -1795,7 +1795,7 @@ document.addEventListener('keydown', function (e) {
   });
 })();
 </script>
-<meta name="portfolio-build" content="c1a3cbab19ac">
+<meta name="portfolio-build" content="e561d64c1cea">
 <script>
 (function () {
   const buildId = document.querySelector('meta[name="portfolio-build"]').content;
