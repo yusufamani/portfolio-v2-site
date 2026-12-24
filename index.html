@@ -1100,7 +1100,6 @@ function show(v) {
     content.innerHTML = '<h1></h1><p>This work is ongoing and under NDA, so I can&#39;t share the full story here. I&#39;m happy to walk you through the challenges, my approach, and what I&#39;ve shipped.</p>' +
       '<p>Enter the password to view this case study.</p>' +
       '<div class="archive case-gate asking" data-k="4169624191">' +
-      '<button class="arch-btn" type="button" aria-expanded="false"><span class="arch-ic" aria-hidden="true">&#128274;</span>Case study</button>' +
       '<div class="arch-form"><input class="arch-in" type="password" placeholder="Password" aria-label="Case study password" autocomplete="off">' +
       '<button class="arch-go" type="button">Unlock</button></div>' +
       '<p class="arch-err" role="alert">Not quite. Try again.</p></div>';
@@ -1340,7 +1339,7 @@ function initArchive(onOpen) {
     const input = a.querySelector('.arch-in');
     const go = a.querySelector('.arch-go');
     const ic = a.querySelector('.arch-ic');
-    if (!btn || !input || !go) return;
+    if (!input || !go) return;
     const want = Number(a.dataset.k || 0);
 
     function hash(s) {
@@ -1356,20 +1355,20 @@ function initArchive(onOpen) {
       a.classList.add('open');
       a.classList.remove('asking', 'bad');
       if (ic) ic.textContent = '\u{1F513}';
-      btn.setAttribute('aria-expanded', 'true');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
       if (onOpen) onOpen();
     }
     function shut() {
       a.classList.remove('open', 'asking', 'bad');
       if (ic) ic.textContent = '\u{1F512}';
-      btn.setAttribute('aria-expanded', 'false');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     }
 
     let was = false;
     try { was = sessionStorage.getItem('archOpen') === '1'; } catch (e) {}
     if (was) openUp();
 
-    btn.addEventListener('click', function () {
+    if (btn) btn.addEventListener('click', function () {
       if (a.classList.contains('open')) { shut(); remember(false); return; }
       a.classList.toggle('asking');
       a.classList.remove('bad');
